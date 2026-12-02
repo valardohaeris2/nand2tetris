@@ -39,7 +39,7 @@ CHIP Memory {
     Keyboard(out=keybd);
 
     // Addresses above 0x6000 are invalid and read 0:
-    // only pass the keyboard through when address[0..12] are all 0
+    // only pass the keyboard through when address[0..12] are ALL 0
     Or8Way(in=address[0..7], out=lowBits);
     Or8Way(in[0..4]=address[8..12], in[5..7]=false, out=highBits);
     Or(a=lowBits, b=highBits, out=pastKbd);

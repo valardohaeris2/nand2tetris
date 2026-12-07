@@ -20,4 +20,5 @@ CHIP Computer {
     PARTS:
     ROM32K(address=pc, out=instruction); 
     CPU(inM=memOut, instruction=instruction, reset=reset, outM=outM, writeM=writeM, addressM=addressM, pc=pc);
+    Memory(in=outM, address=addressM, out=memOut);
 }

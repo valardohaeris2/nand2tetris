@@ -50,8 +50,8 @@ CHIP CPU {
         out[10]=nx,
         out[11]=zx,
         out[12]=aBit,
-        # 13 and 14 unused
-        out[15]=isC,
+        // 13 and 14 unused
+        out[15]=isC
     );
     ALU(x=dOut, y=aOrM, zx=zx, nx=nx, zy=zy, ny=ny, f=f, no=no, out=aluOut, out=outM, zr=zr, ng=ng);
     
@@ -60,9 +60,12 @@ CHIP CPU {
     Or(a=isA, b=destA, out=loadA);
     ARegister(in=aIn, load=loadA, out=aOut, out[0..14]=addressM);
 
+    // ALU's y input: A register (a-bit=0) or M from memory (a-bit=1)
+    Mux16(a=aOut, b=inM, sel=aBit, out=aOrM);
+
     DRegister(in=aluOut, load=destD, out=dOut);
 
-    PC(in=aOut, load=jump, inc=true, reset=reset, out=[0..14]=pc);
+    PC(in=aOut, load=jump, inc=true, reset=reset, out[0..14]=pc);
 
     Or(a=zr, b=ng, out=zrOrNg);
     Not(in=zrOrNg, out=pos);           

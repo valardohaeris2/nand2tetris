@@ -13,5 +13,20 @@ CHIP RAM64 {
     OUT out[16];
 
     PARTS:
-    
+    // address[3..5] picks which RAM8; address[0..2] picks the register inside it
+
+    // Send load to only the selected RAM8
+    DMux8Way(in=load , sel=address[3..5] , a=dA , b=dB , c=dC , d=dD , e=dE , f=dF , g=dG , h=dH );
+
+    RAM8(in=in , load=dA , address=address[0..2] , out=ramA );
+    RAM8(in=in , load=dB , address=address[0..2] , out=ramB );
+    RAM8(in=in , load=dC , address=address[0..2] , out=ramC );
+    RAM8(in=in , load=dD , address=address[0..2] , out=ramD );
+    RAM8(in=in , load=dE , address=address[0..2] , out=ramE );
+    RAM8(in=in , load=dF , address=address[0..2] , out=ramF );
+    RAM8(in=in , load=dG , address=address[0..2] , out=ramG );
+    RAM8(in=in , load=dH , address=address[0..2] , out=ramH );
+
+    // Output the selected RAM8's value
+    Mux8Way16(a=ramA , b=ramB , c=ramC , d=ramD , e=ramE , f=ramF , g=ramG , h=ramH , sel=address[3..5] , out=out );
 }
